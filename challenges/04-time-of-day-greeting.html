@@ -1,0 +1,103 @@
+<!--
+  CHALLENGE 4 — Time-of-Day Greeting
+  =====================================
+  Goal: Write a function that reads the current hour and returns
+        the right greeting: "Good Morning", "Good Afternoon", or "Good Evening".
+
+  CodePen instructions:
+    • Paste everything inside <body> into the HTML panel
+    • Paste the contents of <style> into the CSS panel
+    • Paste the contents of <script> into the JS panel
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Challenge 4 – Time-of-Day Greeting</title>
+  <style>
+    /* ── paste into CodePen CSS panel ── */
+    body {
+      font-family: sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #fefce8;
+    }
+    .card {
+      background: white;
+      padding: 2.5rem 3rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      max-width: 380px;
+    }
+    .emoji {
+      font-size: 3rem;
+      margin: 0 0 0.5rem;
+    }
+    .greeting {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #111827;
+      margin: 0.25rem 0;
+    }
+    .sub {
+      color: #6b7280;
+      margin: 0.5rem 0 0;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── paste into CodePen HTML panel ── -->
+  <div class="card">
+    <p class="emoji">👋</p>
+    <p class="greeting">Hello!</p>
+    <p class="sub">The current hour is <strong class="hour-display"></strong>:00</p>
+  </div>
+
+  <script>
+    /* ── paste into CodePen JS panel ── */
+
+    // Get the current hour as a number from 0 to 23
+    const now  = new Date();
+    const hour = now.getHours();
+
+    // Show the raw hour number in the subtitle so you can verify your logic
+    document.querySelector(".hour-display").textContent = hour;
+
+    // --- TODO 1: Write the getGreeting function ---
+    // Rules:
+    //    0 – 11  →  "Good Morning"    (midnight through 11:59 AM)
+    //   12 – 17  →  "Good Afternoon"  (noon through 5:59 PM)
+    //   18 – 23  →  "Good Evening"    (6 PM through 11:59 PM)
+    //
+    // Use an if / else if / else chain.
+    const getGreeting = (h) => {
+      // if (???) {
+      //   return "Good Morning";
+      // } else if (???) {
+      //   return "Good Afternoon";
+      // } else {
+      //   return "Good Evening";
+      // }
+    };
+
+    // --- TODO 2: Call the function and display the result ---
+    const greeting = getGreeting(hour);
+    // document.querySelector(".greeting").textContent = ???;
+
+    // --- TODO 3: Pick the right emoji for each time of day ---
+    // Morning: "🌅"  |  Afternoon: "☀️"  |  Evening: "🌙"
+    // Write a getEmoji function similar to getGreeting, then set .emoji.textContent
+    const getEmoji = (h) => {
+      // ???
+    };
+
+    // document.querySelector(".emoji").textContent = getEmoji(hour);
+  </script>
+
+</body>
+</html>

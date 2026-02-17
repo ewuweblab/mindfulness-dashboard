@@ -1,0 +1,136 @@
+<!--
+  CHALLENGE 5 — Day of the Year
+  ================================
+  Goal: Calculate which day of the year today is (January 1 = day 1,
+        December 31 = day 365 or 366) and fill in a progress bar
+        showing how far through the year we are.
+
+  CodePen instructions:
+    • Paste everything inside <body> into the HTML panel
+    • Paste the contents of <style> into the CSS panel
+    • Paste the contents of <script> into the JS panel
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Challenge 5 – Day of the Year</title>
+  <style>
+    /* ── paste into CodePen CSS panel ── */
+    body {
+      font-family: sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f3ff;
+    }
+    .card {
+      background: white;
+      padding: 2rem 3rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      min-width: 280px;
+    }
+    h1 {
+      font-size: 0.8rem;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin: 0 0 0.75rem;
+    }
+    .day-number {
+      font-size: 5rem;
+      font-weight: 700;
+      color: #7c3aed;
+      line-height: 1;
+      margin: 0;
+    }
+    .of-year {
+      color: #6b7280;
+      margin: 0.4rem 0 1.25rem;
+      font-size: 0.95rem;
+    }
+    .progress-bar {
+      background: #e5e7eb;
+      border-radius: 9999px;
+      height: 14px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: #7c3aed;
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      transition: width 0.6s ease;
+    }
+    .percent {
+      margin: 0.5rem 0 0;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── paste into CodePen HTML panel ── -->
+  <div class="card">
+    <h1>Day of the Year</h1>
+    <p class="day-number">—</p>
+    <p class="of-year">of <span class="total-days">365</span> days</p>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+    <p class="percent"></p>
+  </div>
+
+  <script>
+    /* ── paste into CodePen JS panel ── */
+
+    // --- TODO 1: Complete getDayOfYear ---
+    // January 1 should return 1, January 2 should return 2, etc.
+    const getDayOfYear = () => {
+      const today = new Date();
+
+      // Create a Date set to midnight on January 1 of the current year.
+      // new Date(year, month, day) — months are 0-indexed, so January = 0.
+      const jan1 = new Date(today.getFullYear(), 0, 1);
+
+      // Subtract jan1 from today to get the difference in milliseconds.
+      const diffMs = ???; // today - jan1
+
+      // Convert milliseconds to days, then add 1.
+      // (Jan 1 is day 1, not day 0 — there are 0 ms between jan1 and jan1,
+      //  but it's still the first day of the year.)
+      const dayOfYear = ???; // Math.floor( diffMs / (1000 * 60 * 60 * 24) ) + 1
+
+      return dayOfYear;
+    };
+
+    // --- TODO 2: Complete isLeapYear ---
+    // A leap year has 366 days instead of 365.
+    // Rule: divisible by 4, EXCEPT century years must also be divisible by 400.
+    // Examples: 2024 ✓ leap  |  2100 ✗ not leap  |  2000 ✓ leap
+    const isLeapYear = (year) => {
+      // return (year % 4 === 0 && year % 100 !== 0) || ???;
+    };
+
+    // --- Wire everything up ---
+    const today      = new Date();
+    const dayNum     = getDayOfYear();
+    const totalDays  = isLeapYear(today.getFullYear()) ? 366 : 365;
+    const pct        = Math.round((dayNum / totalDays) * 100);
+
+    document.querySelector(".day-number").textContent     = dayNum;
+    document.querySelector(".total-days").textContent     = totalDays;
+    document.querySelector(".percent").textContent        = `${pct}% through the year`;
+
+    // Trigger the CSS transition by setting the width after a short delay
+    setTimeout(() => {
+      document.querySelector(".progress-fill").style.width = `${pct}%`;
+    }, 100);
+  </script>
+
+</body>
+</html>
