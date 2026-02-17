@@ -1,0 +1,110 @@
+<!--
+  CHALLENGE 3 — Days Until an Event
+  ====================================
+  Goal: Complete the getDaysUntil() function so it calculates
+        how many days remain until a chosen future date.
+
+  CodePen instructions:
+    • Paste everything inside <body> into the HTML panel
+    • Paste the contents of <style> into the CSS panel
+    • Paste the contents of <script> into the JS panel
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Challenge 3 – Days Until an Event</title>
+  <style>
+    /* ── paste into CodePen CSS panel ── */
+    body {
+      font-family: sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #eff6ff;
+    }
+    .card {
+      background: white;
+      padding: 2rem 3rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    h1 {
+      font-size: 0.8rem;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin: 0 0 0.5rem;
+    }
+    .countdown {
+      font-size: 5rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      line-height: 1;
+      margin: 0.5rem 0;
+    }
+    .label {
+      color: #6b7280;
+      margin: 0;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── paste into CodePen HTML panel ── -->
+  <div class="card">
+    <h1>Countdown</h1>
+    <p class="countdown">—</p>
+    <p class="label">days until <span class="event-name"></span></p>
+  </div>
+
+  <script>
+    /* ── paste into CodePen JS panel ── */
+
+    // --- Change these two values to whatever event you like ---
+    const EVENT_DATE = "2026-06-21";       // YYYY-MM-DD format
+    const EVENT_NAME = "First Day of Summer";
+
+    // Show the event name in the label
+    document.querySelector(".event-name").textContent = EVENT_NAME;
+
+    // --- TODO: Complete this function ---
+    const getDaysUntil = (dateString) => {
+
+      // Step 1: Turn the dateString into a Date object
+      const event = new Date(dateString);
+
+      // Step 2: Get today's date
+      const today = new Date();
+
+      // Step 3: Zero out the time on both dates so we compare whole days only.
+      // Without this step, partial hours would make the result off by one.
+      event.setHours(0, 0, 0, 0);
+      today.setHours(0, 0, 0, 0);
+
+      // Step 4: Subtract today from the event to get the difference in milliseconds.
+      // Remember: later date minus earlier date gives a positive number.
+      const diffMs = ???; // event - today
+
+      // Step 5: Convert milliseconds → days.
+      // 1 day = 1000 ms × 60 s × 60 min × 24 h
+      // Use Math.ceil() to round up — a partial day still counts as a full day.
+      const days = ???; // Math.ceil( diffMs / (1000 * 60 * 60 * 24) )
+
+      return days;
+    };
+
+    // --- Display the result ---
+    const result = getDaysUntil(EVENT_DATE);
+    document.querySelector(".countdown").textContent = result;
+
+    // --- Bonus ---
+    // What happens if EVENT_DATE is in the past? Try it and see.
+    // How would you handle a negative result gracefully?
+  </script>
+
+</body>
+</html>

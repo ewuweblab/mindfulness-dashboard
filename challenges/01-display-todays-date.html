@@ -1,0 +1,107 @@
+<!--
+  CHALLENGE 1 — Display Today's Date
+  ====================================
+  Goal: Use the JavaScript Date object and two arrays to display
+        today's date as: "Monday, February 17, 2026"
+
+  CodePen instructions:
+    • Paste everything inside <body> into the HTML panel
+    • Paste the contents of <style> into the CSS panel
+    • Paste the contents of <script> into the JS panel
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Challenge 1 – Display Today's Date</title>
+  <style>
+    /* ── paste into CodePen CSS panel ── */
+    body {
+      font-family: sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f0fdf4;
+    }
+    .card {
+      background: white;
+      padding: 2rem 3rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    h1 {
+      font-size: 0.8rem;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin: 0 0 1rem;
+    }
+    .date-display {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #111827;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── paste into CodePen HTML panel ── -->
+  <div class="card">
+    <h1>Today's Date</h1>
+    <p class="date-display">
+      <span class="day-of-week"></span>,
+      <span class="month"></span>
+      <span class="day-of-month"></span>,
+      <span class="year"></span>
+    </p>
+  </div>
+
+  <script>
+    /* ── paste into CodePen JS panel ── */
+
+    // --- Static Data ---
+    // These arrays map a number index to a human-readable name.
+    // new Date().getMonth() returns 0 for January, 1 for February, etc.
+    const months = [
+      "January", "February", "March", "April",
+      "May", "June", "July", "August",
+      "September", "October", "November", "December"
+    ];
+
+    // new Date().getDay() returns 0 for Sunday, 1 for Monday, etc.
+    const days = [
+      "Sunday", "Monday", "Tuesday", "Wednesday",
+      "Thursday", "Friday", "Saturday"
+    ];
+
+    // --- Get today's date ---
+    const now = new Date();
+
+    // --- TODO 1: Display the month name ---
+    // Use now.getMonth() to get a number (0–11),
+    // then look it up in the months array.
+    const monthEl = document.querySelector(".month");
+    // monthEl.textContent = months[???];
+
+    // --- TODO 2: Display the day of the month ---
+    // now.getDate() returns a number like 17.
+    const dayOfMonthEl = document.querySelector(".day-of-month");
+    // dayOfMonthEl.textContent = ???;
+
+    // --- TODO 3: Display the year ---
+    // now.getFullYear() returns a four-digit number like 2026.
+    const yearEl = document.querySelector(".year");
+    // yearEl.textContent = ???;
+
+    // --- TODO 4: Display the day of the week ---
+    // Use now.getDay() to get a number (0–6),
+    // then look it up in the days array.
+    const dayOfWeekEl = document.querySelector(".day-of-week");
+    // dayOfWeekEl.textContent = days[???];
+  </script>
+
+</body>
+</html>

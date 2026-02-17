@@ -1,0 +1,109 @@
+<!--
+  CHALLENGE 2 — Build a Live Clock
+  ==================================
+  Goal: Display the current time as HH:MM:SS AM/PM and have it
+        update every second using setInterval.
+
+  CodePen instructions:
+    • Paste everything inside <body> into the HTML panel
+    • Paste the contents of <style> into the CSS panel
+    • Paste the contents of <script> into the JS panel
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Challenge 2 – Live Clock</title>
+  <style>
+    /* ── paste into CodePen CSS panel ── */
+    body {
+      font-family: monospace;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #fdf2f8;
+    }
+    .card {
+      background: white;
+      padding: 2rem 3rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    h1 {
+      font-size: 0.8rem;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin: 0 0 1rem;
+    }
+    .clock {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+    .period {
+      font-size: 1.4rem;
+      color: #6b7280;
+      margin-left: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── paste into CodePen HTML panel ── -->
+  <div class="card">
+    <h1>Current Time</h1>
+    <p class="clock">
+      <span class="hours">00</span>:<span class="minutes">00</span>:<span class="seconds">00</span>
+      <span class="period">AM</span>
+    </p>
+  </div>
+
+  <script>
+    /* ── paste into CodePen JS panel ── */
+
+    // Helper: add a leading zero to single-digit numbers  →  5 becomes "05"
+    const pad = (n) => (n < 10 ? `0${n}` : `${n}`);
+
+    const updateClock = () => {
+      const now = new Date();
+
+      // --- TODO 1: Get the current hour (0–23) ---
+      let h = now.getHours(); // ← this one is done for you
+
+      // --- TODO 2: Decide AM or PM ---
+      // If h is 12 or greater, it's "PM", otherwise "AM"
+      const period = h >= 12 ? "PM" : "AM"; // ← done for you; understand why
+
+      // --- TODO 3: Convert to 12-hour format ---
+      // h % 12 gives 0 for noon/midnight — use || 12 to fix that edge case
+      h = h % 12 || 12; // ← done for you; trace through what happens at h = 0 and h = 12
+
+      // --- TODO 4: Get the current minutes ---
+      const m = now.getMinutes(); // ← done; what does getMinutes() return?
+
+      // --- TODO 5: Get the current seconds ---
+      // Replace ??? with the correct Date method
+      const s = now.???();
+
+      // --- TODO 6: Update the DOM ---
+      // Use pad() so single digits get a leading zero (e.g. 5 → "05")
+      document.querySelector(".hours").textContent   = pad(h);
+      document.querySelector(".minutes").textContent = pad(m);
+      document.querySelector(".seconds").textContent = pad(???); // fill in
+      document.querySelector(".period").textContent  = ???;      // fill in
+    };
+
+    // --- TODO 7: Run the clock ---
+    // Call updateClock() once right away so the display isn't blank,
+    // then tell the browser to call it again every 1000 milliseconds.
+    updateClock();
+    // setInterval(???, ???);
+  </script>
+
+</body>
+</html>
